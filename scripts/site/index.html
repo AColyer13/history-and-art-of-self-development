@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The History and Art of Self-Development and Psychology — ideas and people on one side, what actually works on the other.">
+  <title>The History and Art of Self-Development and Psychology</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("sdp-theme");
+        var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#/" id="skip-link">Skip to content</a>
+  <div class="shell">
+    <header class="masthead">
+      <div class="masthead-brand">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" id="nav-toggle">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+          <span class="sr-only">Menu</span>
+        </button>
+        <a class="brand" href="#/">
+          <span class="brand-mark" aria-hidden="true">SP</span>
+          <span class="brand-text">
+            <span class="brand-kicker">Reading room</span>
+            <span class="brand-title">The History and Art of Self-Development and Psychology</span>
+          </span>
+        </a>
+      </div>
+      <form class="masthead-search" id="header-search" role="search">
+        <label class="sr-only" for="header-q">Search the archive</label>
+        <input id="header-q" name="q" type="search" placeholder="Search history, practices, people…" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle dark mode">
+        <span class="theme-toggle-label">Theme</span>
+      </button>
+    </header>
+
+    <div class="layout">
+      <nav class="site-nav" id="site-nav" aria-label="Archive">
+        <div class="nav-section">
+          <p class="nav-heading">Archive</p>
+          <a href="#/" data-nav="home">Home</a>
+          <a href="#/history" data-nav="history">History</a>
+          <a href="#/art" data-nav="art">Art</a>
+          <a href="#/search" data-nav="search">Search</a>
+        </div>
+        <div class="nav-section">
+          <p class="nav-heading">History · ideas and people</p>
+          <div id="nav-history"></div>
+        </div>
+        <div class="nav-section">
+          <p class="nav-heading">Art · what actually works</p>
+          <div id="nav-art"></div>
+        </div>
+        <div class="nav-section">
+          <p class="nav-heading">Catalog</p>
+          <a href="#/syntheses" data-nav="syntheses">Syntheses</a>
+          <a href="#/concepts" data-nav="concepts">Ideas</a>
+          <a href="#/entities" data-nav="entities">People</a>
+          <a href="#/sources" data-nav="sources">Sources</a>
+          <a href="#/index" data-nav="index">Wiki index</a>
+        </div>
+      </nav>
+
+      <main id="main" class="main" tabindex="-1">
+        <div id="app" class="app">
+          <p class="loading">Opening the archive…</p>
+        </div>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <p>Compiled from the research wiki in this repository. History records ideas and people. Art records practices with a stated evidence grade. Popular lore is labeled as lore.</p>
+    </footer>
+  </div>
+  <script src="./data/corpus.js"></script>
+  <script src="./assets/site.js"></script>
+</body>
+</html>

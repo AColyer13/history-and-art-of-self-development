@@ -1,0 +1,67 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build static site
+        run: node scripts/build.js
+
+      - name: Verify build output
+        run: |
+          test -f _site/index.html
+          test -f _site/.nojekyll
+          test -s _site/index.html
+          test -f _site/assets/site.css
+          test -f _site/assets/site.js
+          test -f _site/data/corpus.js
+          test -f _site/assets/favicon.svg
+          grep -q 'href="./assets/site.css"' _site/index.html
+          grep -q 'src="./assets/site.js"' _site/index.html
+          grep -q 'src="./data/corpus.js"' _site/index.html
+          node scripts/check-links.js
+          node -e "const fs=require('fs'); const html=fs.readFileSync('_site/index.html','utf8'); if (!html.includes('The History and Art of Self-Development and Psychology')) process.exit(1); const corpus=fs.readFileSync('_site/data/corpus.js','utf8'); if (!corpus.includes('history-ideas-and-people') || !corpus.includes('art-what-actually-works') || !corpus.includes('atomic-habits') || !corpus.includes('courage-to-create') || !corpus.includes('evolving-self')) process.exit(1);"
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
